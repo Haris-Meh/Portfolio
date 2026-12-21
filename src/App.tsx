@@ -2,26 +2,33 @@ import { useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 const chapters = [
-  { id: 'intro', title: 'The Intro', note: 'You are here.', line: 'Hey, I’m Haris. I’ll show you around!' },
-  { id: 'work', title: 'Selected Work', note: 'The good stuff.', line: 'First stop: the work. Yes, I kept the weird ideas.' },
-  { id: 'about', title: 'About Me', note: 'The plot thickens.', line: 'Here’s how my brain works. More or less.' },
-  { id: 'contact', title: 'Say Hello', note: 'No awkward handshakes.', line: 'Last stop! Tell me what you’re making.' },
+  { id: 'intro', title: 'The intro', line: 'Hey, I’m Haris. Pick a stop and I’ll show you around.' },
+  { id: 'work', title: 'The work', line: 'I’ve designed rides, bookings, and bids. The less confusing, the better.' },
+  { id: 'about', title: 'My experience', line: 'From tourism to ride-hailing. Apparently I like things that move.' },
+  { id: 'contact', title: 'Say hello', line: 'Tell me what you’re making. Half-formed ideas welcome.' },
 ] as const
 
 const projects = [
-  { title: 'Offbeat', type: 'PRODUCT DESIGN / PROTOTYPING', theme: 'offbeat', describe: 'A listening space for music that doesn’t fit the algorithm.', question: 'What if finding a new favorite felt more like digging through a record bin?', approach: 'The design makes room for accidents: browse by mood, follow a sleeve that catches your eye, then save the track without interrupting the listen.' },
-  { title: 'Form & Field', type: 'DESIGN SYSTEM / FRONT-END', theme: 'field', describe: 'A small parts kit for building interfaces with a point of view.', question: 'Can a design system make the next idea easier without making it look like the last one?', approach: 'A compact set of layout, type, and interaction primitives leaves the visual decisions open. The concept tests those parts across dense lists and slower, more editorial pages.' },
-  { title: 'Sidequest', type: 'INTERACTION DESIGN / CREATIVE CODE', theme: 'side', describe: 'A playful little map for getting out of your usual loop.', question: 'Can a map make aimless wandering feel like the point?', approach: 'Instead of optimizing the route, the interface offers small prompts to notice what’s around you. The interactions borrow from paper maps and game menus.' },
+  { title: 'Riden', describe: 'Ride-hailing apps for passengers and drivers.', scope: 'I designed the passenger and driver journeys across onboarding, booking, payments, live tracking, and trip management. I built reusable UI components and worked with developers to get the designs ready for production.', image: 'https://framerusercontent.com/images/kXiV7a1yHF4Z9Q2N3GPkWpmpdk.png?scale-down-to=1024', link: 'https://harismehmood.framer.website/work/riden' },
+  { title: 'Wolfin', describe: 'A bid-based marketplace for finding local professionals.', scope: 'At Tecveq, I designed flows for service requests, bidding, booking, messaging, and provider profiles. The aim was to make it easier for customers and providers to coordinate a job.', image: '', link: '' },
+  { title: 'AAN Tourism', describe: 'A website redesign for a travel and tourism business.', scope: 'This web redesign comes from my time as a UI/UX Designer at AAN Tourism. The original portfolio has the visual walkthrough.', image: 'https://framerusercontent.com/images/xDQOnNZO7OkeIyhqA3rRCvhe4w.png', link: 'https://harismehmood.framer.website/work/aan-tourism' },
 ]
+
+const roles = [
+  { title: 'Product Designer', company: 'Riden Tech', dates: 'Mar–Jul 2026', summary: 'Designed mobile and web workflows for passengers and drivers, refined navigation and booking, and worked with developers and stakeholders to prepare designs for production.' },
+  { title: 'Lead Designer', company: 'Tecveq', dates: 'Jan–Apr 2026', summary: 'Designed screens and flows for Wolfin and created campaign visuals and digital assets for clients.' },
+  { title: 'UI/UX Designer', company: 'AAN Tourism', dates: 'Feb 2025–Jan 2026', summary: '' },
+]
+
+const email = 'harrissabir337@gmail.com'
+const linkedin = 'https://www.linkedin.com/in/haris-mehmood-designer/'
 
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, ReactNode> = {
     arrow: <path d="M3 12h17m-7-7 7 7-7 7" />,
     diagonal: <path d="M5 19 19 5M6 5h13v13" />,
     down: <path d="M12 3v17m-7-7 7 7 7-7" />,
-    pin: <><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></>,
     close: <path d="m5 5 14 14M19 5 5 19" />,
-    sparkle: <path d="M12 1v22M1 12h22M4 4l16 16m0-16L4 20" />,
   }
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
 }
@@ -64,24 +71,29 @@ function Haris({ small = false }: { small?: boolean }) {
         <path d="M215 111c1 11 0 22-6 29l18 22 22-23c-9-4-10-14-10-25Z" fill="var(--color-paper)"/>
         <path d="M215 119c5 11 14 14 26 13l-2-14Z" fill={`url(#${prefix}-dot)`} stroke="none"/>
         <path d="m210 136-9 9 10 23 15-9Zm36-1 11 9-12 23-16-8Z" fill="var(--color-paper)"/>
-        <path d="M200 73c-7-6-15-1-14 8 1 7 6 13 13 13 2 18 12 32 28 33 16 1 31-14 34-31 7 0 12-6 13-13 1-7-5-11-11-7l-2-22-55-3Z" fill="var(--color-paper)"/>
-        <path d="M196 78c-5-2-7 2-4 6m70-1c6-6 9-1 4 4m-65 13c5 15 14 25 26 26 13 1 23-7 29-20-10 10-19 13-29 11-11-2-16-8-20-14Z" fill={`url(#${prefix}-dot)`} strokeWidth="1.2"/>
-        <path d="M198 79c-5-5-7-11-7-18-11-3-15-14-9-22 1 9 9 11 15 4-8-4-8-15-3-20 2 8 8 10 16 6 15-12 44-14 57 1 12 11 11 32-4 49l-3-21c-2-6-6-10-11-12-12 11-29 16-47 13l-2 17Z" fill="currentColor"/>
-        <path d="M194 48c13 7 29 0 45-11 9-6 20-8 28 1m-65 4c10-2 19-11 31-13m24 16c8 5 11 13 9 23m-48-16c9-3 15-7 22-13" stroke="var(--color-paper)" strokeWidth="1" opacity=".8"/>
-        <path d="M204 72c4-4 10-6 15-3m16 0c5-3 11-3 15 1m-22 8-3 12 6 2m-16 8c9 4 18 3 25-3-4 11-15 16-25 3Z" strokeWidth="1.6"/>
-        <path d="M211 78v3m31-4v3" strokeWidth="3.4"/>
-        <path d="M203 78c-2 13 18 17 20 3l1-5c-8-2-15-2-21 2Zm31-3c-1 12 16 16 20 3l1-5c-7-2-15-1-21 2Zm-10 3c3-2 6-3 10-2m21-1 8-1m-63 3 3 1" strokeWidth="1.3"/>
-        <path d="m207 98 3-2m33-2 4 2m-20 15 5-1" strokeWidth="1.1"/>
+        <path d="M198 73c-8-6-15-2-14 8 1 8 6 13 13 13 2 13 5 22 14 29 9 7 24 8 34 2 11-6 16-17 17-31 7 1 13-5 13-13 1-8-6-11-12-6l-2-25-59-1Z" fill="var(--color-paper)"/>
+        <path d="M195 79c-4-4-8 1-3 7m72-2c6-7 9-2 5 3m-67-15-3 17 7 14 5-5-5-16m52-11 2 18-8 16-3-5 6-17" strokeWidth="1.25"/>
+        <path d="M197 80c-6-10-10-22-9-32 0-13 7-23 19-28 14-8 39-9 54 2 15 12 16 32 3 57l-4-14c1-7-2-14-7-19-17 9-34 10-52 9l-3 10Z" fill="currentColor"/>
+        <path d="M191 41c12-17 37-21 52-18m-51 24c14-15 41-15 58-13m-53 16c17-9 39-8 53-13m4 8c7 6 10 14 9 23m-6-32c7 5 11 14 12 22" stroke="var(--color-paper)" strokeWidth="1" opacity=".76"/>
+        <path d="M203 69c5-4 12-4 17-1m14 0c6-4 13-4 18 0" strokeWidth="3"/>
+        <path d="M205 76c4-3 10-3 14 0m17 0c5-4 11-4 15 0m-39-1v3m31-4v3m-17 0-3 12c2 3 6 4 10 1" strokeWidth="1.65"/>
+        <path d="M198 88c1 12 5 20 11 24 3 3 5 1 6-3 6 4 20 4 27 0 0 4 3 6 6 3 6-6 10-13 13-24-1 16-4 27-14 35-11 9-27 8-38 0-8-7-12-18-11-35Z" fill="currentColor" strokeWidth="1.4"/>
+        <path d="M212 101c5-6 11-8 16-6 5-2 12 0 17 6-7-2-11-2-17 0-5-1-9-1-16 0Z" fill="currentColor" strokeWidth="1.3"/>
+        <path d="M217 105c6 2 15 2 22 0" strokeWidth="1.5"/>
+        <path d="m210 116 5 5m3-3 4 6m19-6-4 6m10-9-4 6" stroke="var(--color-paper)" strokeWidth="1" opacity=".7"/>
       </g>
     </svg>
   )
 }
 
-function ProjectArt({ theme }: { theme: string }) {
-  return <div aria-hidden="true" className={`relative grid aspect-[1.55] place-items-center overflow-hidden border-b border-ink ${theme === 'offbeat' ? 'bg-[#e6e8ff]' : theme === 'field' ? 'bg-[#eae3d4]' : 'bg-[#e2e9d3]'}`}>
-    {theme === 'offbeat' ? <div className="relative grid aspect-square w-[53%] -rotate-9 place-items-center bg-ink text-paper shadow-[7px_8px_0_#171714]"><span className="absolute left-3 top-2 font-mono text-xs">SIDE A / 01</span><div className="grid aspect-square w-[64%] place-items-center rounded-full border border-paper bg-[repeating-radial-gradient(circle,transparent_0_4px,#f8f5e91f_5px_6px)]"><div className="grid aspect-square w-1/3 place-items-center rounded-full bg-paper text-ink">✳</div></div></div>
-      : theme === 'field' ? <div className="grid w-[71%] -rotate-5 grid-cols-2 border-2 border-black bg-paper shadow-[7px_8px_0_#171714]"><div className="col-span-2 border-b border-black p-2 font-mono text-xs">FORM & FIELD / PARTS KIT</div><div className="grid aspect-square place-items-center border-r border-black font-display text-7xl text-ink">Aa</div><div className="grid aspect-square grid-cols-2 grid-rows-2 p-2"><i className="bg-ink"/><i className="rounded-full bg-[#e4c859]"/><i className="rounded-t-full bg-[#263a22]"/><i className="border border-ink"/></div></div>
-      : <svg viewBox="0 0 300 175" className="w-[78%] -rotate-5 border-2 border-ink bg-paper shadow-[7px_8px_0_#20359d]"><path d="M0 45h300M0 90h300M0 135h300M50 0v175M100 0v175M150 0v175M200 0v175M250 0v175" stroke="#b9bee0"/><path d="M45 132c35 0 48-67 86-67s37 45 68 45 41-24 53-52" stroke="var(--color-ink)" strokeWidth="5" strokeDasharray="5 8" fill="none"/><circle cx="45" cy="132" r="10" fill="var(--color-ink)"/><path d="m252 33 4 13 13 3-13 4-4 13-4-13-13-4 13-3Z" fill="var(--color-ink)"/></svg>}
+function ProjectArt({ item }: { item: (typeof projects)[number] }) {
+  const [failed, setFailed] = useState(false)
+  return <div aria-hidden="true" className="relative grid aspect-[1.55] place-items-center overflow-hidden border-b border-ink/35 bg-[#e8e8f2] text-ink">
+    {item.image && !failed ? <img src={item.image} alt="" onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover" loading="lazy"/>
+      : item.title === 'Wolfin' ? <div className="grid w-[76%] -rotate-5 grid-cols-[1fr_auto] items-center gap-2 border border-ink bg-paper p-4 font-display text-[16px] shadow-[5px_5px_0_var(--color-ink)]">
+        <span className="col-span-2 border-b border-ink/40 pb-2 text-3xl italic">Wolfin</span>
+        <span>Post a request</span><span>01</span><span>Compare bids</span><span>02</span><span>Book a pro</span><span>03</span>
+      </div> : <span className="font-display text-4xl italic">{item.title}</span>}
   </div>
 }
 
@@ -93,11 +105,11 @@ function GuideNote({ children }: { children: ReactNode }) {
 }
 
 const frame = 'mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-[5.45%]'
-const eyebrow = 'font-mono text-[14px] font-medium tracking-[.1em] uppercase'
-const action = 'inline-flex min-h-[48px] items-center justify-center gap-3 border-2 border-ink bg-ink px-5 font-semibold text-paper transition-colors hover:bg-paper hover:text-ink'
+const action = 'inline-flex min-h-[48px] items-center justify-center gap-3 rounded-[5px_9px_6px_8px] border-2 border-ink bg-ink px-5 font-semibold text-paper transition-colors hover:bg-paper hover:text-ink'
 
 export default function App() {
   const [active, setActive] = useState(0)
+  const [preview, setPreview] = useState(0)
   const [quip, setQuip] = useState(-1)
   const [selected, setSelected] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -110,9 +122,16 @@ export default function App() {
 
   function go(index: number) {
     setActive(index)
+    setPreview(index)
     setQuip(-1)
   }
 
+  function pick(index: number) {
+    setPreview(index)
+    setQuip(-1)
+  }
+
+  const next = preview === 0 ? 1 : preview
   const draft = `Hey Haris,\n\n${idea.trim()}\n\n${name.trim()}`
 
   return (
@@ -121,8 +140,8 @@ export default function App() {
       <header className="border-b border-ink/35">
         <div className={`${frame} flex min-h-[76px] flex-wrap items-center justify-between gap-x-5 gap-y-0 py-2`}>
           <a href="#intro" aria-label="Haris Mehmood, home" onClick={() => go(0)} className="inline-flex min-h-11 items-center gap-3 text-ink">
-            <span className="grid size-[36px] -rotate-6 place-items-center border-[1.5px] border-ink font-display text-[21px] font-extrabold tracking-[-.13em]">HM<span className="sr-only">.</span></span>
-            <span className="font-display text-[17px] font-bold tracking-tight">Haris Mehmood<span className="text-ink">.</span></span>
+            <span className="grid size-[36px] -rotate-6 place-items-center rounded-full border border-ink font-hand text-[24px] font-bold leading-none">Hm</span>
+            <span className="font-display text-[22px] font-bold italic tracking-tight">Haris Mehmood</span>
           </a>
           <nav aria-label="Main navigation" className="flex items-center gap-4 sm:gap-7 lg:gap-9">
             {chapters.slice(1).map(({ id }, i) => <a key={id} href={`#${id}`} onClick={() => go(i + 1)} aria-current={active === i + 1 ? 'location' : undefined} className={`inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-ink hover:underline aria-[current=location]:text-ink ${i === 2 ? 'text-ink' : ''}`}>{['Work', 'About', 'Say hello'][i]}{i === 2 && <Icon name="diagonal" size={15}/>}</a>)}
@@ -131,90 +150,83 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section id="intro" className="border-b border-ink/40">
-          <div className={`${frame} grid items-center gap-4 pb-9 pt-11 lg:min-h-[635px] lg:grid-cols-[1.09fr_1fr] lg:gap-0 lg:py-12`}>
-            <div className="relative z-10">
-              <div className={`${eyebrow} mb-6 flex items-center gap-3 text-ink`}><span className="h-px w-7 bg-ink"/> THE INTERNET STUDIO OF</div>
-              <h1 className="font-display text-[clamp(65px,10.3vw,145px)] leading-[.81] font-extrabold tracking-[-.095em] text-ink lg:text-[clamp(80px,9.1vw,138px)]">Haris<br/>Mehmood<span className="tracking-[-.12em]">.</span></h1>
-              <p className="mt-7 font-display text-[clamp(21px,2.25vw,32px)] leading-tight font-bold tracking-[-.045em]">Digital designer<span className="text-ink">.</span> Design engineer<span className="text-ink">.</span></p>
-              <p className="mt-3 max-w-[420px] text-[17px] leading-[1.55] text-soft">I make digital things that feel a little more human. Part pixels, part code, mostly curiosity.</p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a className={`${action} shadow-[4px_4px_0_var(--color-ink)] hover:shadow-none`} href="#work" onClick={() => go(1)}>Take the tour <Icon name="arrow" size={19}/></a>
-                <span className="font-hand text-[22px] leading-none text-ink">He’s your guide, by the way.</span>
-              </div>
+        <section id="intro" className="relative isolate overflow-hidden border-b border-ink/40 bg-[#f4efdf]">
+          <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 -z-10 size-full text-ink" aria-hidden="true">
+            <defs><pattern id="grid-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="currentColor" opacity=".26"/></pattern></defs>
+            <path d="M0 0h1440v700H0z" fill="url(#grid-dots)"/>
+            <path d="M-39 661c156-127 252-91 375-68 236 43 408-4 425-152s-148-139-170-37 210 156 388 57 66-245 256-326c74-32 146-24 239-8" fill="none" stroke="currentColor" opacity=".22" strokeWidth="1.5" strokeDasharray="3 8" strokeLinecap="round"/>
+            <path d="M1118 -45c-109 81-157 220-120 370s170 225 360 190 264-243 197-392-274-246-437-168Z" fill="currentColor" opacity=".035"/>
+          </svg>
+          <div className="grid w-full items-center gap-3 px-6 pt-12 sm:px-10 md:grid-cols-[1.05fr_1fr] md:gap-0 md:pt-0 lg:min-h-[min(670px,calc(100svh-140px))] lg:px-[6vw]">
+            <div className="relative z-10 min-w-0 md:py-11">
+              <h1 className="w-fit font-display text-[clamp(57px,13vw,100px)] leading-[.78] font-semibold italic tracking-[-.065em] text-ink md:text-[clamp(65px,9.65vw,190px)]">Haris<br/>Mehmood<span>.</span></h1>
+              <svg viewBox="0 0 510 44" aria-hidden="true" className="mt-1 h-auto w-[85%] max-w-[510px] text-ink"><path d="M4 32C116 11 265 4 470 10c12 0 17 1 19 3-165-4-358 4-485 21Zm70 3c110-13 188-16 303-15-128 3-216 8-303 17Z" fill="currentColor"/></svg>
+              <p className="mt-2 font-display text-[clamp(24px,3vw,37px)] leading-tight font-semibold tracking-tight">Product designer <span className="font-hand text-ink">with</span> an engineering bent.</p>
+              <p className="mt-2 max-w-[440px] text-[16px] leading-relaxed text-soft">I make tricky flows like booking, payments, and tracking feel easier to use. Then I work with developers to get them shipped.</p>
+              <a className={`${action} mt-6 shadow-[3px_4px_0_#233caa45] hover:shadow-none`} href={`#${chapters[next].id}`} onClick={() => go(next)}>{['', 'See the work', 'See my experience', 'Get in touch'][next]} <Icon name="arrow" size={19}/></a>
             </div>
-            <figure className="relative mx-auto aspect-[1.10] w-full max-w-[580px] text-ink">
+            <figure className="relative mx-auto aspect-[1.13] w-full max-w-[730px] text-ink md:my-3">
               <svg className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 570 520" aria-hidden="true" fill="none">
-                <defs><pattern id="grid-dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".33"/></pattern></defs>
-                <rect x="29" y="42" width="512" height="436" fill="url(#grid-dots)"/>
-                <path d="M29 64V42h24m464 0h24v22m0 392v22h-24m-464 0H29v-22" stroke="currentColor" strokeWidth="1.1"/>
-                <circle cx="300" cy="263" r="171" stroke="currentColor" strokeDasharray="3 6" opacity=".5"/>
-                <path d="M71 130v24m-12-12h24m-20-8 16 16m0-16-16 16M469 199v36m-18-18h36m-31-13 26 26m0-26-26 26M464 412v16m-8-8h16" stroke="currentColor" strokeWidth="1.2"/>
-                <path d="M403 380c25-9 49-4 47 10-2 13-25 14-25 2 0-11 20-16 38-10m-59-2 10-10m-10 10 15 2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+                <path d="M141 351c-26-114 53-218 179-225 120-7 178 74 157 163-23 96-125 151-229 117-32-10-62-27-88-49" fill="#e6e5ef" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 6"/>
+                <path d="M88 124v26m-13-13h26m-21-9 17 17m0-17-17 17M478 222v34m-17-17h34m-29-12 24 24m0-24-24 24M464 421v16m-8-8h16" stroke="currentColor" strokeWidth="1.4"/>
+                <path d="M408 381c21-15 49-14 49 0 0 11-22 12-22 1 0-12 22-18 49-19m-76 18 7-14m-7 14 16-2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
               </svg>
-              <button type="button" aria-label="Tap illustrated Haris to hear another line" onClick={() => setQuip((quip + 1) % quips.length)} className="group absolute left-[10%] top-[10%] w-[78%] cursor-pointer rounded-[35%] transition-transform hover:-translate-y-1 motion-reduce:transform-none">
+              <button type="button" aria-label="Tap illustrated Haris to hear another line" onClick={() => setQuip((q) => (q + 1) % quips.length)} className="absolute left-[9%] top-[3%] w-[78%] cursor-pointer rounded-[35%] transition-transform hover:-translate-y-1 active:rotate-2 motion-reduce:transform-none">
                 <Haris/>
               </button>
-              <button type="button" onClick={() => setQuip((quip + 1) % quips.length)} className="absolute right-[2%] top-[6%] z-10 grid min-h-11 w-[43%] rotate-[4deg] cursor-pointer place-items-center rounded-[49%_44%_46%_40%] border-[1.5px] border-ink bg-paper px-3 py-2.5 text-center font-hand text-[clamp(17px,2vw,26px)] leading-[.92] text-ink shadow-[3px_3px_0_var(--color-ink)] hover:-rotate-1" title="Tap for another line">
-                <span aria-live="polite">{quip < 0 ? chapters[active].line : quips[quip]}</span>
+              <div className="pointer-events-none absolute right-[0%] top-[8%] grid min-h-11 w-[37%] rotate-[3deg] place-items-center rounded-[30%_36%_25%_30%] border-[1.5px] border-ink bg-paper px-2 py-2.5 text-center font-hand text-[clamp(17px,2vw,31px)] leading-none text-ink shadow-[3px_3px_0_#233caa44] sm:px-4">
+                <p aria-live="polite">{quip < 0 ? chapters[preview].line : quips[quip]}</p>
                 <svg aria-hidden="true" className="absolute -bottom-[13px] left-[20%] h-4 w-7 overflow-visible" viewBox="0 0 28 16"><path d="M1 0C3 8 0 12 0 15 8 13 16 8 26 3" fill="var(--color-paper)" stroke="currentColor" strokeWidth="1.5"/></svg>
-              </button>
-              <span className="pointer-events-none absolute bottom-[22%] right-[3%] rotate-[-9deg] font-hand text-[clamp(17px,2vw,24px)]">tap me!</span>
-              <figcaption className="absolute bottom-[2.5%] left-[5%] right-[5%] flex justify-between gap-2 font-mono text-xs font-medium tracking-[.09em] uppercase"><span>Fig. 01 / Your guide</span><span>100% ink, 0% chill</span></figcaption>
+              </div>
+              <span className="pointer-events-none absolute bottom-[23%] right-[2%] rotate-[-9deg] font-hand text-[clamp(18px,2vw,29px)]">tap me!</span>
             </figure>
           </div>
-        </section>
-
-        <section aria-label="Tour map" className="border-b border-ink/40 bg-[#eeebdf]">
-          <div className={`${frame} grid gap-5 py-6 lg:grid-cols-[.74fr_3.26fr] lg:items-center`}>
-            <div className="flex items-center gap-2.5 self-start text-ink lg:mt-3"><Icon name="pin" size={21}/><span className={eyebrow}>The tour map</span></div>
-            <ol className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:gap-0">
-              {chapters.map(({ id, title, note }, i) => (
-                <li key={id} className="relative">
-                  {i < 3 && <span aria-hidden="true" className="absolute left-[44px] right-[7px] top-[20px] hidden border-t border-dashed border-ink/55 sm:block"/>}
-                  <a href={`#${id}`} onClick={() => go(i)} aria-current={active === i ? 'location' : undefined} className="group relative inline-flex min-h-11 flex-col items-start pr-2 text-ink">
-                    <span className={`grid size-[40px] place-items-center rounded-full border border-ink font-mono text-sm font-medium group-hover:bg-ink group-hover:text-paper ${active === i ? 'bg-ink text-paper' : 'bg-[#eeebdf]'}`}>0{i + 1}</span>
-                    <span className="mt-2 font-display text-[17px] font-bold tracking-tight group-hover:underline">{title}</span>
-                    <span className="text-sm text-soft">{active === i ? 'You are here.' : i === 0 ? 'Back to the start.' : note}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+          <div role="group" aria-label="Pick a stop to preview the tour" className="grid w-full grid-cols-2 border-t border-ink/30 bg-paper/85 text-ink sm:grid-cols-4">
+            {chapters.map(({ id, title }, i) => <button type="button" key={id} aria-pressed={preview === i} onClick={() => pick(i)} className="flex min-h-[56px] cursor-pointer items-center justify-center gap-2 border-b border-r border-ink/25 px-2 py-2 font-display text-[clamp(16px,2vw,24px)] leading-none font-semibold italic transition-colors hover:bg-[#e6e5ef] aria-pressed:bg-ink aria-pressed:text-paper focus-visible:outline-offset-[-4px] sm:min-h-[70px] sm:gap-3 sm:border-b-0">
+              <span className="font-hand text-[20px] not-italic" aria-hidden="true">0{i + 1}.</span>{title}
+            </button>)}
           </div>
         </section>
 
         <section id="work" className={`${frame} scroll-mt-6 py-16 sm:py-22`}>
-          <div className={`${eyebrow} flex items-center gap-3 text-ink`}><Icon name="sparkle" size={18}/> 02 / Selected work</div>
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-[clamp(49px,7vw,95px)] leading-[.89] font-extrabold tracking-[-.085em] text-ink">Stuff I make<span>.</span></h2>
-            <div className="max-w-[365px]"><GuideNote>Yes, I kept the weird ideas.</GuideNote><p className="mt-2 text-[16px] leading-relaxed text-soft">Three concept projects exploring where product design and front-end experiments meet.</p></div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-[clamp(49px,7vw,95px)] leading-[.89] font-semibold italic tracking-[-.055em] text-ink">Selected work.</h2>
+            <GuideNote>Less “where do I tap?” More “got it.”</GuideNote>
           </div>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {projects.map((item, index) => <button type="button" key={item.title} onClick={(event) => { trigger.current = event.currentTarget; setSelected(index); dialog.current?.showModal() }} className="group cursor-pointer border border-ink text-left transition-shadow hover:shadow-[5px_5px_0_var(--color-ink)]">
-              <ProjectArt theme={item.theme}/>
+              <ProjectArt item={item}/>
               <div className="p-5">
-                <p className="font-mono text-sm text-ink">{item.type}</p>
-                <div className="mt-2 flex items-center justify-between gap-2"><h3 className="font-display text-3xl font-bold tracking-tight">{item.title}</h3><span className="text-ink transition-transform group-hover:translate-x-1"><Icon name="diagonal"/></span></div>
+                <div className="flex items-center justify-between gap-2"><h3 className="font-display text-3xl font-bold italic tracking-tight">{item.title}</h3><span className="text-ink transition-transform group-hover:translate-x-1"><Icon name="diagonal"/></span></div>
                 <p className="mt-2 text-[15px] text-soft">{item.describe}</p>
               </div>
             </button>)}
           </div>
-          <a href="#about" onClick={() => go(2)} className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline underline-offset-4">Next stop: About me <Icon name="down" size={16}/></a>
+          <a href="#about" onClick={() => go(2)} className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline underline-offset-4">Next stop: My experience <Icon name="down" size={16}/></a>
         </section>
 
         <section id="about" className="scroll-mt-6 border-y border-ink/40 bg-[#eeebdf]">
-          <div className={`${frame} grid gap-8 py-16 md:grid-cols-[1fr_1fr] md:items-start lg:py-22`}>
-            <div><p className={`${eyebrow} text-ink`}>03 / About me</p><h2 className="mt-4 font-display text-[clamp(51px,7vw,95px)] leading-[.9] font-extrabold tracking-[-.085em] text-ink">Pixel brain.<br/>Code hands.</h2><div className="mt-5"><GuideNote>And an alarming number of tabs.</GuideNote></div></div>
-            <div><p className="max-w-[540px] text-lg leading-relaxed">I’m Haris, a digital designer drawn to the part where a good idea has to survive a real browser. I like making the jump from sketch to interface myself: the weird little details usually turn up along the way.</p>
-              <h3 className={`${eyebrow} mt-7 text-ink`}>What I bring to a project</h3>
-              <ul className="mt-3 border-t border-ink/40">{['Product design — flows, interfaces, and prototypes', 'Design systems — reusable parts with room to play', 'Design engineering — interactions that work in code'].map(item => <li className="border-b border-ink/40 py-3 text-[15px]" key={item}>{item}</li>)}</ul>
+          <div className={`${frame} grid gap-8 py-16 md:grid-cols-[.9fr_1.1fr] md:items-start lg:py-22`}>
+            <div><h2 className="font-display text-[clamp(51px,7vw,95px)] leading-[.9] font-semibold italic tracking-[-.055em] text-ink">Pixel brain.<br/>Code hands.</h2>
+              <div className="mt-5"><GuideNote>And an alarming number of tabs.</GuideNote></div>
+              <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed">I’m a product designer based in Lahore, Pakistan. I use research, prototypes, and design systems to untangle mobile and web journeys. I like working with developers early, while there’s still time to make the tricky bits simpler.</p>
+              <h3 className="mt-7 font-display text-2xl font-bold italic text-ink">Education &amp; certificates</h3>
+              <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-soft"><li>BS Information Technology · University of Sahiwal, 2022–2026</li><li>UX Design Professional Certificate · Google, 2025</li><li>Introduction to Front-End Development · Meta, 2024</li></ul>
+            </div>
+            <div><h3 className="font-display text-3xl font-bold italic text-ink">Experience</h3>
+              <ol className="mt-3 border-t border-ink/40">{roles.map(role => <li key={role.company} className="border-b border-ink/40 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><h4 className="font-display text-[22px] font-bold leading-tight">{role.title} · {role.company}</h4><span className="text-sm text-soft">{role.dates}</span></div>
+                {role.summary && <p className="mt-1 text-[15px] leading-relaxed text-soft">{role.summary}</p>}
+              </li>)}</ol>
               <a href="#contact" onClick={() => go(3)} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline underline-offset-4">Next stop: Say hello <Icon name="down" size={16}/></a>
             </div>
           </div>
         </section>
 
         <section id="contact" className={`${frame} grid scroll-mt-6 gap-8 py-16 md:grid-cols-[1fr_1fr] lg:py-22`}>
-          <div><p className={`${eyebrow} text-ink`}>04 / Say hello</p><h2 className="mt-4 font-display text-[clamp(51px,7vw,95px)] leading-[.9] font-extrabold tracking-[-.085em] text-ink">Let’s make<br/>something.</h2><div className="mt-5"><GuideNote>Bonus points if it’s a little odd.</GuideNote></div></div>
+          <div><h2 className="font-display text-[clamp(51px,7vw,95px)] leading-[.9] font-semibold italic tracking-[-.055em] text-ink">Let’s make<br/>something.</h2><div className="mt-5"><GuideNote>Bonus points if it’s a little odd.</GuideNote></div>
+            <div className="mt-4 flex flex-wrap gap-x-5 text-ink"><a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">Email me <Icon name="diagonal" size={15}/></a><a href={linkedin} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">LinkedIn <Icon name="diagonal" size={15}/></a></div>
+          </div>
           <form className="grid content-start gap-3" onSubmit={async (event) => { event.preventDefault(); if (!name.trim() || !idea.trim()) { setNotice('Add your name and a note first.'); return } try { await navigator.clipboard.writeText(draft); setNotice('Draft copied. Nothing was sent.') } catch { setNotice('Couldn’t copy automatically. You can copy the draft below.') } }}>
             <p className="mb-1 text-[15px] text-soft">Write a quick intro you can copy into a message. This page doesn’t send or save it.</p>
             <label htmlFor="name" className="text-sm font-semibold">Your name</label>
@@ -229,17 +241,16 @@ export default function App() {
       </main>
 
       <footer className="border-t border-ink/40">
-        <div className={`${frame} flex min-h-[72px] flex-wrap items-center justify-between gap-2 py-2 text-ink`}><p className={eyebrow}>Haris Mehmood / Digital studio</p><a href="#intro" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline" onClick={() => go(0)}>Back to the start <Icon name="diagonal" size={16}/></a></div>
+        <div className={`${frame} flex min-h-[72px] flex-wrap items-center justify-between gap-2 py-2 text-ink`}><p className="font-display text-[22px] font-semibold italic">Haris Mehmood</p><a href="#intro" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline" onClick={() => go(0)}>Back to the start <Icon name="diagonal" size={16}/></a></div>
       </footer>
 
       <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="case-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[90dvh] w-[min(620px,calc(100%-32px))] overflow-auto border-2 border-ink bg-paper text-body shadow-[6px_6px_0_var(--color-ink)] backdrop:bg-[#13183a]/65">
         <div className="p-5 sm:p-8">
-          <div className="flex items-center justify-between gap-3"><p className={`${eyebrow} text-ink`}>Concept study / 0{selected + 1}</p><button type="button" aria-label="Close project" onClick={() => dialog.current?.close()} className="grid size-11 shrink-0 cursor-pointer place-items-center border border-ink text-ink hover:bg-ink hover:text-paper"><Icon name="close"/></button></div>
-          <h2 id="case-title" className="mt-2 font-display text-5xl font-extrabold tracking-tight text-ink">{project.title}</h2>
+          <div className="flex items-start justify-between gap-3"><h2 id="case-title" className="font-display text-5xl font-bold italic tracking-tight text-ink">{project.title}</h2><button type="button" aria-label="Close project" onClick={() => dialog.current?.close()} className="grid size-11 shrink-0 cursor-pointer place-items-center border border-ink text-ink hover:bg-ink hover:text-paper"><Icon name="close"/></button></div>
           <p className="mb-5 mt-2 text-[16px] text-soft">{project.describe}</p>
-          <ProjectArt theme={project.theme}/>
-          <h3 className="mt-5 font-display text-xl font-bold">The question</h3><p className="mt-1 text-[16px] leading-relaxed">{project.question}</p>
-          <h3 className="mt-4 font-display text-xl font-bold">The approach</h3><p className="mt-1 text-[16px] leading-relaxed">{project.approach}</p>
+          <ProjectArt key={project.title} item={project}/>
+          <h3 className="mt-5 font-display text-2xl font-bold italic">My role</h3><p className="mt-1 text-[16px] leading-relaxed">{project.scope}</p>
+          {project.link && <a href={project.link} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline underline-offset-4">View the original case study <Icon name="diagonal" size={16}/></a>}
         </div>
       </dialog>
     </>
