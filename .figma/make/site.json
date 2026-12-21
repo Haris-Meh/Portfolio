@@ -1,1 +1,11 @@
-{}
+{
+  "title": "Haris Mehmood Portfolio",
+  "description": "Explore designer Haris Mehmood’s inky portfolio through an interactive character that guides visitors through his projects, experience, and design engineering work.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
