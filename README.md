@@ -40,5 +40,3 @@ Vite writes the production site to `dist/`. For GitHub Pages hosted at `https://
 | `src/index.css` | Typography, colors, and paper texture |
 | `index.html` | Browser title, description, and favicon link |
 | `public/favicon.png` | Handwritten “Hm” browser-tab icon |
-
-The project uses Google Fonts and loads some project images from Haris’s [original Framer portfolio](https://harismehmood.framer.website/). Project cards have a fallback if an image can’t load.
